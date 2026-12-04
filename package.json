@@ -1,6 +1,6 @@
 {
   "name": "@arabybot/sdk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Official Node.js SDK for ArabyBot: send WhatsApp templates and texts, WhatsApp verification codes (OTP), and the ArabyBot store API (orders, products, stock, price, webhooks).",
   "keywords": [
     "arabybot",

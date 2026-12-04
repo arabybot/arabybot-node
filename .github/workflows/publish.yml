@@ -1,0 +1,42 @@
+# Publishes @arabybot/sdk to npm when a version tag such as 1.2.3 is pushed.
+#
+# npm trusted publishing (GitHub OIDC): no npm token is stored in this repository
+# or anywhere else, and every version carries a provenance statement that proves
+# it was built here, from this exact commit.
+#
+# One-time setup on npmjs.com, in the package's settings -> Trusted publishing:
+#   GitHub Actions, owner arabybot, repository arabybot-node, workflow publish.yml
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: The tag names the version in package.json
+        run: test "$GITHUB_REF_NAME" = "$(node -p "require('./package.json').version")"
+
+      - name: Test
+        run: npm test
+
+      - name: Publish
+        run: npm publish --access public

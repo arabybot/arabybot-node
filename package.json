@@ -1,0 +1,57 @@
+{
+  "name": "@arabybot/sdk",
+  "version": "1.0.0",
+  "description": "Official Node.js SDK for ArabyBot: send WhatsApp templates and texts, WhatsApp verification codes (OTP), and the ArabyBot store API (orders, products, stock, price, webhooks).",
+  "keywords": [
+    "arabybot",
+    "whatsapp",
+    "whatsapp-api",
+    "whatsapp-business",
+    "whatsapp-cloud-api",
+    "whatsapp-otp",
+    "otp",
+    "sms-alternative",
+    "chatbot",
+    "ecommerce",
+    "cod",
+    "arabic",
+    "sdk"
+  ],
+  "homepage": "https://arabybot.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arabybot/arabybot-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arabybot/arabybot-node/issues",
+    "email": "support@arabybot.com"
+  },
+  "license": "MIT",
+  "author": "ArabyBot <support@arabybot.com> (https://arabybot.com)",
+  "type": "commonjs",
+  "main": "./src/index.js",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/index.js",
+    "src/index.mjs",
+    "src/index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
